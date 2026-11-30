@@ -1,7 +1,6 @@
-[gd_scene load_steps=10 format=3 uid="uid://oiq5kn4t1mxm"]
+[gd_scene load_steps=9 format=3 uid="uid://oiq5kn4t1mxm"]
 
 [ext_resource type="Script" uid="uid://bomfsupuoa3gc" path="res://scripts/main.gd" id="1_1bvp3"]
-[ext_resource type="PackedScene" uid="uid://c0h2hfausol27" path="res://painting_space_3d.tscn" id="2_0xm2m"]
 [ext_resource type="ArrayMesh" uid="uid://bda7jqer3grs5" path="res://art/room_and_canvas/room_and_canvas.obj" id="2_1bvp3"]
 [ext_resource type="PackedScene" uid="uid://bbda7el3fc6qt" path="res://doode.tscn" id="2_lquwl"]
 [ext_resource type="PackedScene" uid="uid://docr1467m0el3" path="res://palette_view.tscn" id="4_lquwl"]
@@ -30,7 +29,6 @@ fog_depth_curve = 5.656856
 [node name="main" type="Node"]
 script = ExtResource("1_1bvp3")
 doode_scene = ExtResource("2_lquwl")
-painting_scene = ExtResource("2_0xm2m")
 
 [node name="WorldEnvironment" type="WorldEnvironment" parent="."]
 environment = SubResource("Environment_h2yge")
@@ -64,3 +62,5 @@ transform = Transform3D(1, 0, 0, 0, 0.9659258, 0.25881904, 0, -0.25881904, 0.965
 
 [node name="DoodeSpawnSpace" parent="." instance=ExtResource("6_7mycd")]
 transform = Transform3D(1, 0, 0, 0, 0.9799247, 0.19936794, 0, -0.19936794, 0.9799247, 0, 110.560074, -41.57106)
+
+[connection signal="size_is_set" from="DoodeSpawnSpace" to="." method="_on_doode_spawn_space_size_is_set"]

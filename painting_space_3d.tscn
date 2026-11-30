@@ -25,6 +25,7 @@ size = Vector3(140, 2, 106)
 
 [node name="PaintingSpace3D" type="Node3D"]
 script = ExtResource("1_1rv2i")
+quad_size = Vector2(140, 106)
 
 [node name="DrawingGUI" type="SubViewport" parent="."]
 editor_description = "This is the Subviewport"
@@ -43,3 +44,5 @@ transform = Transform3D(1, 0, 0, 0, 1.4901161e-08, -0.9999997, 0, 0.9999997, 1.4
 
 [node name="CollisionShape3D" type="CollisionShape3D" parent="CanvasArea/Area3D"]
 shape = SubResource("BoxShape3D_h2yge")
+
+[connection signal="drawing_is_done" from="DrawingGUI/DrawingSpace2D" to="." method="_on_drawing_space_2d_drawing_is_done"]

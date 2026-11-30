@@ -4,6 +4,8 @@ extends Node3D
 # NOTE: Este código está en MAYORIA directamente copiado de la demo de gui_panel_3d de godot #
 # ########################################################################################## #
 
+signal drawing_is_done
+
 var is_mouse_inside := false
 var last_event_pos2D := Vector2()
 var last_event_time := -1.0
@@ -23,11 +25,18 @@ func _ready() -> void:
 	#de acá para abajo lo he añadido yo para poder crear los espacios de dibujo con tamaño personalizados
 	if node_quad.mesh is QuadMesh and quad_size != Vector2.ZERO:
 		var quad : QuadMesh = node_quad.mesh as QuadMesh
-		quad.size = quad_size
+		if (quad.size != quad_size):
+			quad.size = quad_size
 	var view : SubViewport = node_viewport as SubViewport
 	view.size = Vector2(node_quad.mesh.get_aabb().size.x * 10, node_quad.mesh.get_aabb().size.y * 10)
-	print(node_quad.mesh.get_aabb().size)
-	print(node_viewport.size)
+	#print(node_quad.mesh.get_aabb().size)
+	#print(node_viewport.size)
+
+func initialize(given_position, given_rotation, given_size, origin:Vector2):
+	position = given_position + Vector3(0, 0, 1)
+	rotation = given_rotation
+	#print("given size: ", given_size)
+	quad_size = given_size
 
 func _process(_delta: float) -> void:
 	rotate_area_to_billboard()
@@ -93,6 +102,6 @@ func rotate_area_to_billboard() -> void:
 		node_area.look_at(look, Vector3.UP)
 		node_area.rotate_object_local(Vector3.BACK, camera.rotation.z)
 
-
-#func _on_button_pressed() -> void:
-	#var img: Image = node_viewport.get_texture().get_image()
+func _on_drawing_space_2d_drawing_is_done() -> void:
+	drawing_is_done.emit()
+	queue_free()

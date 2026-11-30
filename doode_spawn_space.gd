@@ -4,6 +4,8 @@ extends Node3D
 # NOTE: Este código está directamente copiado de la demo de gui_panel_3d de godot #
 # ############################################################################### #
 
+signal size_is_set(space_size, origin) #Para mandarselo a main y crear un espacio de dibujo con tamaño personalizado
+
 var is_mouse_inside := false
 var last_event_pos2D := Vector2()
 var last_event_time := -1.0
@@ -18,6 +20,8 @@ func _ready() -> void:
 	node_area.input_event.connect(_mouse_input_event)
 	if node_quad.get_surface_override_material(0).billboard_mode == BaseMaterial3D.BillboardMode.BILLBOARD_DISABLED:
 		set_process(false)
+	var view : SubViewport = node_viewport as SubViewport
+	view.size = Vector2(node_quad.mesh.get_aabb().size.x * 5, node_quad.mesh.get_aabb().size.y * 5)
 
 func _process(_delta: float) -> void:
 	rotate_area_to_billboard()
@@ -83,6 +87,5 @@ func rotate_area_to_billboard() -> void:
 		node_area.look_at(look, Vector3.UP)
 		node_area.rotate_object_local(Vector3.BACK, camera.rotation.z)
 
-
-#func _on_button_pressed() -> void:
-	#var img: Image = node_viewport.get_texture().get_image()
+func _on_spawn_space_control_size_is_set(space_size: Variant, origin: Variant) -> void:
+	size_is_set.emit(space_size / 5, origin / 5)
