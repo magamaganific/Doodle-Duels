@@ -1,6 +1,6 @@
 extends Control
 
-signal size_is_set(space_size, origin) #Para mandarselo a main y crear un espacio de dibujo con tamaño personalizado
+signal size_is_set(space_size, center) #Para mandarselo a main y crear un espacio de dibujo con tamaño personalizado
 
 @export var is_mouse_inside := true
 var space_size : Vector2 = Vector2.ZERO
@@ -16,11 +16,19 @@ func _process(_delta):
 		queue_redraw()
 	if Input.is_action_just_released("LeftClick") and origin != Vector2.ZERO: # and space_size > Vector2(100, 100)
 		#print("FINAL calculation = ", space_size)
-		size_is_set.emit(space_size, origin)
+		var center = origin + space_size / 2 #aquí se guarda la posición original del cuadrado
+		#print("center = ", center)
+		if space_size.x < 0: #estos dos "ifs" afectan a la posición original del cuadrado
+			space_size.x = -space_size.x
+		if space_size.y < 0:
+			space_size.y = -space_size.y
+		print("size = ", space_size)
+		size_is_set.emit(space_size, center)
 
 func _draw() -> void:
 	end = get_local_mouse_position()
 	if origin > Vector2.ZERO:
-		draw_rect(Rect2(origin, end - origin), Color(0.0, 1.0, 0.767, 1.0), false, 1, false)
+		draw_rect(Rect2(origin, end - origin), Color(0.0, 1.0, 0.767, 1.0), false, 1 , false)
 		space_size = end - origin
+		draw_circle(origin + space_size/2, 1, Color(1.0, 0.0, 0.0, 1.0))
 	#print("calculation = ", end - origin)

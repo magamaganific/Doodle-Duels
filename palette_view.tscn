@@ -357,7 +357,7 @@ text = "colors"
 flat = true
 
 [node name="PaletteArea" type="MeshInstance3D" parent="."]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 22.864511, -0.6023958)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 22.864511, 1.5897925)
 mesh = SubResource("QuadMesh_rx3dw")
 surface_material_override/0 = SubResource("StandardMaterial3D_rgf5w")
 

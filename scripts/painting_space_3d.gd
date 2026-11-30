@@ -11,6 +11,7 @@ var last_event_pos2D := Vector2()
 var last_event_time := -1.0
 
 @export var quad_size : Vector2
+@export var offset : Vector3
 
 @onready var node_viewport: SubViewport = $DrawingGUI
 @onready var node_quad: MeshInstance3D = $CanvasArea
@@ -29,11 +30,13 @@ func _ready() -> void:
 			quad.size = quad_size
 	var view : SubViewport = node_viewport as SubViewport
 	view.size = Vector2(node_quad.mesh.get_aabb().size.x * 10, node_quad.mesh.get_aabb().size.y * 10)
+	node_quad.position += offset
 	#print(node_quad.mesh.get_aabb().size)
 	#print(node_viewport.size)
 
-func initialize(given_position, given_rotation, given_size, origin:Vector2):
+func initialize(given_position, given_rotation, given_size, new_offset:Vector3):
 	position = given_position + Vector3(0, 0, 1)
+	offset = new_offset
 	rotation = given_rotation
 	#print("given size: ", given_size)
 	quad_size = given_size
