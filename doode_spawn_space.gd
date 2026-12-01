@@ -1,7 +1,7 @@
 extends Node3D
 
 # ############################################################################### #
-# NOTE: Este código está directamente copiado de la demo de gui_panel_3d de godot #
+# NOTE: Este código está directamente copiado de la demo de gui_panel_3d de godot # Excepto por mis modificaciones específicas y comentarios
 # ############################################################################### #
 
 signal size_is_set(space_size, origin) #Para mandarselo a main y crear un espacio de dibujo con tamaño personalizado
@@ -20,7 +20,8 @@ func _ready() -> void:
 	node_area.input_event.connect(_mouse_input_event)
 	if node_quad.get_surface_override_material(0).billboard_mode == BaseMaterial3D.BillboardMode.BILLBOARD_DISABLED:
 		set_process(false)
-	var view : SubViewport = node_viewport as SubViewport
+	#Añadido para controlar que la resolución y la forma del viewport coincidan
+	var view : SubViewport = node_viewport as SubViewport 
 	view.size = Vector2(node_quad.mesh.get_aabb().size.x * 5, node_quad.mesh.get_aabb().size.y * 5)
 
 func _process(_delta: float) -> void:
@@ -87,19 +88,20 @@ func rotate_area_to_billboard() -> void:
 		node_area.look_at(look, Vector3.UP)
 		node_area.rotate_object_local(Vector3.BACK, camera.rotation.z)
 
-func _on_spawn_space_control_size_is_set(space_size: Variant, center: Vector2i) -> void:
-	var offset_origin = node_quad.global_transform.origin
+func _on_spawn_space_control_size_is_set(space_size: Variant, center: Vector2) -> void:
+	#var offset_origin = node_quad.global_transform.origin
 	var view : SubViewport = node_viewport as SubViewport
 	#print("Canvas center:", view.size/2)
 	#print("Offset from center:", center - view.size/2)
-	var calculated_offset = center - view.size/2
+	#var view_size_flo : Vector2 = view.size #le añade precisión a a, calculo de la posición. view.size es un Vector2i (i de int), pero el float da mejores resultados
+	var calculated_offset = center - (view.size as Vector2)/2
 	calculated_offset /= 5
 	var final_offset = Vector3(calculated_offset.x, -calculated_offset.y, 0)
 	#draw_debug_sphere(offset_origin, 1)
 	#draw_debug_sphere(offset_origin + final_offset, 1)
 	size_is_set.emit(space_size / 5, final_offset)
 	
-#debug thingi:
+#debug thingi I found:
 func draw_debug_sphere(location, size):
 	# Will usually work, but you might need to adjust this.
 	var scene_root = get_tree().root.get_children()[0]

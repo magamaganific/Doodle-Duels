@@ -4,7 +4,7 @@ extends Node3D
 # NOTE: Este código está en MAYORIA directamente copiado de la demo de gui_panel_3d de godot #
 # ########################################################################################## #
 
-signal drawing_is_done
+signal drawing_is_done(drawing : ImageTexture)
 
 var is_mouse_inside := false
 var last_event_pos2D := Vector2()
@@ -28,14 +28,17 @@ func _ready() -> void:
 		var quad : QuadMesh = node_quad.mesh as QuadMesh
 		if (quad.size != quad_size):
 			quad.size = quad_size
+	#Añadido para controlar que la resolución y la forma del viewport coincidan
 	var view : SubViewport = node_viewport as SubViewport
 	view.size = Vector2(node_quad.mesh.get_aabb().size.x * 10, node_quad.mesh.get_aabb().size.y * 10)
+	#Control de posición del nuevo viewport en el lienzo aplicando un offset desde el origen del nodo
+	#(editar el quad lo mueve independientemente del Nodo3D original)
 	node_quad.position += offset
 	#print(node_quad.mesh.get_aabb().size)
 	#print(node_viewport.size)
 
 func initialize(given_position, given_rotation, given_size, new_offset:Vector3):
-	position = given_position + Vector3(0, 0, 1)
+	position = given_position #+ Vector3(0, 0, 1)
 	offset = new_offset
 	rotation = given_rotation
 	#print("given size: ", given_size)
@@ -106,5 +109,6 @@ func rotate_area_to_billboard() -> void:
 		node_area.rotate_object_local(Vector3.BACK, camera.rotation.z)
 
 func _on_drawing_space_2d_drawing_is_done() -> void:
-	drawing_is_done.emit()
+	var drawing : ImageTexture = ImageTexture.create_from_image(node_viewport.get_texture().get_image())
+	drawing_is_done.emit(drawing)
 	queue_free()

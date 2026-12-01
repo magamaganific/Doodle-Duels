@@ -11,3 +11,5 @@ script = ExtResource("1_dsdwo")
 shape = SubResource("BoxShape3D_0v1dy")
 
 [node name="Sprite3D" type="Sprite3D" parent="."]
+pixel_size = 0.1
+alpha_cut = 2

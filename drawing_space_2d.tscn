@@ -1,7 +1,8 @@
-[gd_scene load_steps=3 format=3 uid="uid://cmcwtioxohtee"]
+[gd_scene load_steps=4 format=3 uid="uid://cmcwtioxohtee"]
 
 [ext_resource type="Script" uid="uid://d3hjcuwwo0by5" path="res://drawing_space_2d.gd" id="1_fsqdm"]
 [ext_resource type="Script" uid="uid://brskah24wr0wa" path="res://scripts/canvas_paint_control.gd" id="1_ib8fx"]
+[ext_resource type="Script" uid="uid://cmd52f30cithy" path="res://under_paint_control.gd" id="2_4e85p"]
 
 [node name="DrawingSpace2D" type="Control"]
 layout_mode = 3
@@ -20,7 +21,15 @@ anchor_right = 1.0
 anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
-color = Color(0.84313726, 0.87058824, 0.9098039, 1)
+color = Color(0.98, 0.98, 0.98, 1)
 
-[node name="CanvasPaintControl" type="Node2D" parent="."]
+[node name="CanvasLayer" type="CanvasLayer" parent="."]
+
+[node name="CanvasPaintControl" type="Node2D" parent="CanvasLayer"]
 script = ExtResource("1_ib8fx")
+
+[node name="CanvasLayer2" type="CanvasLayer" parent="."]
+layer = -1
+
+[node name="RasterizeCanvasControl" type="Node2D" parent="CanvasLayer2"]
+script = ExtResource("2_4e85p")

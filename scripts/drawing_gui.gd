@@ -1,6 +1,6 @@
 extends SubViewport
 
-@onready var drawing_control_node : Node2D = $DrawingSpace2D/CanvasPaintControl
+@onready var drawing_control_node : Node2D = $DrawingSpace2D/CanvasLayer/CanvasPaintControl
 
 func _notification(what: int) -> void:
 	match what:

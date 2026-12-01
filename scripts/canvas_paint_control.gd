@@ -18,8 +18,8 @@ func _process(_delta):
 		colors_used.append(Main.color)
 		prevpoint = get_global_mouse_position()
 		queue_redraw()
-	if (Input.is_action_just_released("LeftClick") and interpolate[strokes].position != Vector2(-1, -1)) \
-		or (!is_mouse_inside and interpolate[strokes].position != Vector2(-1, -1)):
+	if (Input.is_action_just_released("LeftClick") and interpolate[strokes].position != Vector2(-1, -1)): # \
+		#or (!is_mouse_inside and interpolate[strokes].position != Vector2(-1, -1)):
 		interpolate[strokes].size = prevpoint
 		#print("-End:  position[",strokes,"]", prevpoint)
 		strokes += 1
