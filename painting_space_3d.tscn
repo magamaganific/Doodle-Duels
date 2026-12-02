@@ -35,6 +35,7 @@ script = ExtResource("2_hs68c")
 [node name="DrawingSpace2D" parent="DrawingGUI" instance=ExtResource("2_vla1w")]
 
 [node name="CanvasArea" type="MeshInstance3D" parent="."]
+layers = 2
 mesh = SubResource("QuadMesh_v04ri")
 surface_material_override/0 = SubResource("StandardMaterial3D_1rv2i")
 
@@ -44,4 +45,5 @@ transform = Transform3D(1, 0, 0, 0, 1.4901161e-08, -0.9999997, 0, 0.9999997, 1.4
 [node name="CollisionShape3D" type="CollisionShape3D" parent="CanvasArea/Area3D"]
 shape = SubResource("BoxShape3D_h2yge")
 
+[connection signal="cancel_drawing" from="DrawingGUI/DrawingSpace2D" to="." method="_on_drawing_space_2d_cancel_drawing"]
 [connection signal="drawing_is_done" from="DrawingGUI/DrawingSpace2D" to="." method="_on_drawing_space_2d_drawing_is_done"]

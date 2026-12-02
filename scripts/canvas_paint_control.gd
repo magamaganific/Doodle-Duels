@@ -1,6 +1,6 @@
 extends Node2D
 
-var points_drawn = []
+@export var points_drawn = []
 var colors_used = []
 var strokes = 0
 var interpolate = [Rect2(Vector2(-1, -1), Vector2(-1, -1))]

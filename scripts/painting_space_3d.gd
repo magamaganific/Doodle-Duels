@@ -4,7 +4,8 @@ extends Node3D
 # NOTE: Este código está en MAYORIA directamente copiado de la demo de gui_panel_3d de godot #
 # ########################################################################################## #
 
-signal drawing_is_done(drawing : ImageTexture)
+signal drawing_is_done(drawing : ImageTexture, pos, rot)
+signal cancel_drawing
 
 var is_mouse_inside := false
 var last_event_pos2D := Vector2()
@@ -16,6 +17,7 @@ var last_event_time := -1.0
 @onready var node_viewport: SubViewport = $DrawingGUI
 @onready var node_quad: MeshInstance3D = $CanvasArea
 @onready var node_area: Area3D = $CanvasArea/Area3D
+@onready var node_coll: CollisionShape3D = $CanvasArea/Area3D/CollisionShape3D
 
 func _ready() -> void:
 	node_area.mouse_entered.connect(_mouse_entered_area)
@@ -34,6 +36,8 @@ func _ready() -> void:
 	#Control de posición del nuevo viewport en el lienzo aplicando un offset desde el origen del nodo
 	#(editar el quad lo mueve independientemente del Nodo3D original)
 	node_quad.position += offset
+	var col_shape : BoxShape3D = node_coll.shape as BoxShape3D
+	col_shape.size = Vector3(quad_size.x, 2, quad_size.y)
 	#print(node_quad.mesh.get_aabb().size)
 	#print(node_viewport.size)
 
@@ -110,5 +114,10 @@ func rotate_area_to_billboard() -> void:
 
 func _on_drawing_space_2d_drawing_is_done() -> void:
 	var drawing : ImageTexture = ImageTexture.create_from_image(node_viewport.get_texture().get_image())
-	drawing_is_done.emit(drawing)
+	drawing_is_done.emit(drawing, position + offset, rotation)
+	queue_free()
+
+
+func _on_drawing_space_2d_cancel_drawing() -> void:
+	cancel_drawing.emit()
 	queue_free()

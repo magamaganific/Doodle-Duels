@@ -1,15 +1,65 @@
-[gd_scene load_steps=3 format=3 uid="uid://bbda7el3fc6qt"]
+[gd_scene load_steps=7 format=3 uid="uid://bbda7el3fc6qt"]
 
 [ext_resource type="Script" uid="uid://cfhx6d8coojo2" path="res://scripts/doode.gd" id="1_dsdwo"]
+[ext_resource type="Texture2D" uid="uid://dw3aukseeyxrc" path="res://art/icon.svg" id="2_c67ua"]
 
 [sub_resource type="BoxShape3D" id="BoxShape3D_0v1dy"]
+resource_local_to_scene = true
+size = Vector3(12, 1, 1)
+
+[sub_resource type="Animation" id="Animation_c67ua"]
+resource_name = "float"
+length = 0.9
+loop_mode = 1
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("DoodeSprite:position")
+tracks/0/interp = 2
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.45),
+"transitions": PackedFloat32Array(1, 1),
+"update": 0,
+"values": [Vector3(0, 0, 0), Vector3(0, 1, 0)]
+}
+
+[sub_resource type="Animation" id="Animation_1awlc"]
+length = 0.001
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("DoodeSprite:position")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Vector3(0, 0, 0)]
+}
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_rv80o"]
+_data = {
+&"RESET": SubResource("Animation_1awlc"),
+&"float": SubResource("Animation_c67ua")
+}
 
 [node name="Doode" type="CharacterBody3D"]
+collision_layer = 0
 script = ExtResource("1_dsdwo")
 
-[node name="CollisionShape3D" type="CollisionShape3D" parent="."]
+[node name="DoodeCollision" type="CollisionShape3D" parent="."]
 shape = SubResource("BoxShape3D_0v1dy")
 
-[node name="Sprite3D" type="Sprite3D" parent="."]
+[node name="DoodeSprite" type="Sprite3D" parent="."]
 pixel_size = 0.1
+shaded = true
 alpha_cut = 2
+texture = ExtResource("2_c67ua")
+
+[node name="AnimationPlayer" type="AnimationPlayer" parent="."]
+libraries = {
+&"": SubResource("AnimationLibrary_rv80o")
+}
+autoplay = "float"

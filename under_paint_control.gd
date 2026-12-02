@@ -1,5 +1,7 @@
 extends Node2D
 
+signal done
+
 var points_drawn = []
 #var colors_used = []
 var strokes = 0
@@ -54,3 +56,4 @@ func _draw():
 		prevpoint = point
 		#i += 1
 	active = false
+	done.emit()

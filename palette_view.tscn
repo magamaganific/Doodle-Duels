@@ -1,7 +1,79 @@
-[gd_scene load_steps=18 format=4 uid="uid://docr1467m0el3"]
+[gd_scene load_steps=29 format=4 uid="uid://docr1467m0el3"]
 
 [ext_resource type="Script" uid="uid://d3yomacrxn3mr" path="res://scripts/palette_control.gd" id="1_548ho"]
 [ext_resource type="Script" uid="uid://dbttf7a3yplyp" path="res://scripts/palette_view.gd" id="1_g3x6q"]
+
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_g3x6q"]
+
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_548ho"]
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_fr8q3"]
+bg_color = Color(0.37162244, 0.37162215, 0.37162215, 1)
+corner_radius_top_left = 30
+corner_radius_top_right = 30
+corner_radius_bottom_right = 30
+corner_radius_bottom_left = 30
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_p1e6p"]
+bg_color = Color(0.6, 0.6, 0.6, 0)
+border_width_left = 4
+border_width_top = 4
+border_width_right = 4
+border_width_bottom = 4
+border_color = Color(0.6941205, 0.6941207, 0.6941203, 1)
+corner_radius_top_left = 30
+corner_radius_top_right = 30
+corner_radius_bottom_right = 30
+corner_radius_bottom_left = 30
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_g3x6q"]
+bg_color = Color(1, 1, 1, 1)
+corner_radius_top_left = 30
+corner_radius_top_right = 30
+corner_radius_bottom_right = 30
+corner_radius_bottom_left = 30
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_l1wow"]
+bg_color = Color(1, 0, 0, 1)
+corner_radius_top_left = 30
+corner_radius_top_right = 30
+corner_radius_bottom_right = 30
+corner_radius_bottom_left = 30
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_548ho"]
+bg_color = Color(1, 0.52156866, 0, 1)
+corner_radius_top_left = 30
+corner_radius_top_right = 30
+corner_radius_bottom_right = 30
+corner_radius_bottom_left = 30
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_tcky2"]
+bg_color = Color(1, 1, 0, 1)
+corner_radius_top_left = 30
+corner_radius_top_right = 30
+corner_radius_bottom_right = 30
+corner_radius_bottom_left = 30
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_sbvjm"]
+bg_color = Color(0, 1, 0, 1)
+corner_radius_top_left = 30
+corner_radius_top_right = 30
+corner_radius_bottom_right = 30
+corner_radius_bottom_left = 30
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_8rjrk"]
+bg_color = Color(0, 0.5019608, 1, 1)
+corner_radius_top_left = 30
+corner_radius_top_right = 30
+corner_radius_bottom_right = 30
+corner_radius_bottom_left = 30
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_j00cu"]
+bg_color = Color(0.5019608, 0, 1, 1)
+corner_radius_top_left = 30
+corner_radius_top_right = 30
+corner_radius_bottom_right = 30
+corner_radius_bottom_left = 30
 
 [sub_resource type="QuadMesh" id="QuadMesh_rx3dw"]
 size = Vector2(40, 40)
@@ -15,7 +87,7 @@ transparency = 1
 albedo_texture = SubResource("ViewportTexture_a72gh")
 
 [sub_resource type="CylinderShape3D" id="CylinderShape3D_o3d8v"]
-height = 4.0
+height = 6.0
 radius = 20.0
 
 [sub_resource type="StandardMaterial3D" id="StandardMaterial3D_g3x6q"]
@@ -290,8 +362,10 @@ offset_left = 24.0
 offset_top = 214.0
 offset_right = 95.0
 offset_bottom = 285.0
-text = "colors"
-flat = true
+theme_override_styles/normal = SubResource("StyleBoxEmpty_g3x6q")
+theme_override_styles/pressed = SubResource("StyleBoxEmpty_548ho")
+theme_override_styles/hover = SubResource("StyleBoxFlat_fr8q3")
+theme_override_styles/focus = SubResource("StyleBoxFlat_p1e6p")
 
 [node name="white" type="Button" parent="PaletteViewport/PaletteControl"]
 layout_mode = 0
@@ -299,8 +373,10 @@ offset_left = 47.0
 offset_top = 112.0
 offset_right = 118.0
 offset_bottom = 183.0
-text = "colors"
-flat = true
+theme_override_styles/normal = SubResource("StyleBoxEmpty_g3x6q")
+theme_override_styles/pressed = SubResource("StyleBoxEmpty_548ho")
+theme_override_styles/hover = SubResource("StyleBoxFlat_g3x6q")
+theme_override_styles/focus = SubResource("StyleBoxFlat_p1e6p")
 
 [node name="red" type="Button" parent="PaletteViewport/PaletteControl"]
 layout_mode = 0
@@ -308,8 +384,10 @@ offset_left = 129.0
 offset_top = 48.0
 offset_right = 200.0
 offset_bottom = 119.0
-text = "colors"
-flat = true
+theme_override_styles/normal = SubResource("StyleBoxEmpty_g3x6q")
+theme_override_styles/pressed = SubResource("StyleBoxEmpty_548ho")
+theme_override_styles/hover = SubResource("StyleBoxFlat_l1wow")
+theme_override_styles/focus = SubResource("StyleBoxFlat_p1e6p")
 
 [node name="orange" type="Button" parent="PaletteViewport/PaletteControl"]
 layout_mode = 0
@@ -317,8 +395,10 @@ offset_left = 238.0
 offset_top = 48.0
 offset_right = 309.0
 offset_bottom = 119.0
-text = "colors"
-flat = true
+theme_override_styles/normal = SubResource("StyleBoxEmpty_g3x6q")
+theme_override_styles/pressed = SubResource("StyleBoxEmpty_548ho")
+theme_override_styles/hover = SubResource("StyleBoxFlat_548ho")
+theme_override_styles/focus = SubResource("StyleBoxFlat_p1e6p")
 
 [node name="yellow" type="Button" parent="PaletteViewport/PaletteControl"]
 layout_mode = 0
@@ -326,8 +406,10 @@ offset_left = 324.0
 offset_top = 103.0
 offset_right = 395.0
 offset_bottom = 174.0
-text = "colors"
-flat = true
+theme_override_styles/normal = SubResource("StyleBoxEmpty_g3x6q")
+theme_override_styles/pressed = SubResource("StyleBoxEmpty_548ho")
+theme_override_styles/hover = SubResource("StyleBoxFlat_tcky2")
+theme_override_styles/focus = SubResource("StyleBoxFlat_p1e6p")
 
 [node name="green" type="Button" parent="PaletteViewport/PaletteControl"]
 layout_mode = 0
@@ -335,8 +417,10 @@ offset_left = 382.0
 offset_top = 191.0
 offset_right = 453.0
 offset_bottom = 262.0
-text = "colors"
-flat = true
+theme_override_styles/normal = SubResource("StyleBoxEmpty_g3x6q")
+theme_override_styles/pressed = SubResource("StyleBoxEmpty_548ho")
+theme_override_styles/hover = SubResource("StyleBoxFlat_sbvjm")
+theme_override_styles/focus = SubResource("StyleBoxFlat_p1e6p")
 
 [node name="blue" type="Button" parent="PaletteViewport/PaletteControl"]
 layout_mode = 0
@@ -344,8 +428,10 @@ offset_left = 398.0
 offset_top = 296.0
 offset_right = 469.0
 offset_bottom = 367.0
-text = "colors"
-flat = true
+theme_override_styles/normal = SubResource("StyleBoxEmpty_g3x6q")
+theme_override_styles/pressed = SubResource("StyleBoxEmpty_548ho")
+theme_override_styles/hover = SubResource("StyleBoxFlat_8rjrk")
+theme_override_styles/focus = SubResource("StyleBoxFlat_p1e6p")
 
 [node name="purple" type="Button" parent="PaletteViewport/PaletteControl"]
 layout_mode = 0
@@ -353,11 +439,13 @@ offset_left = 337.0
 offset_top = 389.0
 offset_right = 408.0
 offset_bottom = 460.0
-text = "colors"
-flat = true
+theme_override_styles/normal = SubResource("StyleBoxEmpty_g3x6q")
+theme_override_styles/pressed = SubResource("StyleBoxEmpty_548ho")
+theme_override_styles/hover = SubResource("StyleBoxFlat_j00cu")
+theme_override_styles/focus = SubResource("StyleBoxFlat_p1e6p")
 
 [node name="PaletteArea" type="MeshInstance3D" parent="."]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 22.864511, 1.5897925)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 22.865, 2.482)
 mesh = SubResource("QuadMesh_rx3dw")
 surface_material_override/0 = SubResource("StandardMaterial3D_rgf5w")
 

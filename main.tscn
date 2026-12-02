@@ -1,4 +1,4 @@
-[gd_scene load_steps=8 format=3 uid="uid://oiq5kn4t1mxm"]
+[gd_scene load_steps=9 format=3 uid="uid://oiq5kn4t1mxm"]
 
 [ext_resource type="Script" uid="uid://bomfsupuoa3gc" path="res://scripts/main.gd" id="1_1bvp3"]
 [ext_resource type="ArrayMesh" uid="uid://bda7jqer3grs5" path="res://art/room_and_canvas/room_and_canvas.obj" id="2_1bvp3"]
@@ -24,6 +24,9 @@ fog_density = 0.754
 fog_aerial_perspective = 1.0
 fog_sky_affect = 0.0
 fog_depth_curve = 5.656856
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_1bvp3"]
+size = Vector3(150, 10, 60)
 
 [node name="main" type="Node"]
 script = ExtResource("1_1bvp3")
@@ -55,10 +58,16 @@ spot_attenuation = 0.1
 transform = Transform3D(1, 0, 0, 0, 0.96789813, 0.25134298, 0, -0.25134298, 0.96789813, 0, 151.38615, 185.75)
 fov = 35.7
 
-[node name="PaletteView" parent="." instance=ExtResource("4_lquwl")]
-transform = Transform3D(1, 0, 0, 0, 0.9659258, 0.25881904, 0, -0.25881904, 0.9659258, -100.94125, 73.2289, -38.7569)
+[node name="StaticBody3D" type="StaticBody3D" parent="3DEnvironment"]
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="3DEnvironment/StaticBody3D"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 48.2107, 3.141327)
+shape = SubResource("BoxShape3D_1bvp3")
 
 [node name="DoodeSpawnSpace" parent="." instance=ExtResource("6_7mycd")]
 transform = Transform3D(1, 0, 0, 0, 0.9799247, 0.19936794, 0, -0.19936794, 0.9799247, 0, 110.560074, -41.57106)
+
+[node name="PaletteView" parent="." instance=ExtResource("4_lquwl")]
+transform = Transform3D(0.9246325, -0.098573975, 0.3678831, 0, 0.96592593, 0.25881907, -0.38086066, -0.23931253, 0.8931265, -89.18048, 73.2289, -21.501652)
 
 [connection signal="size_is_set" from="DoodeSpawnSpace" to="." method="_on_doode_spawn_space_size_is_set"]
