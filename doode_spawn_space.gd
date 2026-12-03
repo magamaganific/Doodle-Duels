@@ -88,6 +88,7 @@ func rotate_area_to_billboard() -> void:
 		node_area.look_at(look, Vector3.UP)
 		node_area.rotate_object_local(Vector3.BACK, camera.rotation.z)
 
+#Añadido por mi:
 func _on_spawn_space_control_size_is_set(space_size: Variant, center: Vector2) -> void:
 	#var offset_origin = node_quad.global_transform.origin
 	var view : SubViewport = node_viewport as SubViewport

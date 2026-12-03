@@ -1,4 +1,4 @@
-[gd_scene load_steps=7 format=3 uid="uid://bbda7el3fc6qt"]
+[gd_scene load_steps=12 format=3 uid="uid://bbda7el3fc6qt"]
 
 [ext_resource type="Script" uid="uid://cfhx6d8coojo2" path="res://scripts/doode.gd" id="1_dsdwo"]
 [ext_resource type="Texture2D" uid="uid://dw3aukseeyxrc" path="res://art/icon.svg" id="2_c67ua"]
@@ -6,6 +6,45 @@
 [sub_resource type="BoxShape3D" id="BoxShape3D_0v1dy"]
 resource_local_to_scene = true
 size = Vector3(12, 1, 1)
+
+[sub_resource type="Animation" id="Animation_1awlc"]
+length = 0.001
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("DoodeSprite:position")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Vector3(0, 0, 0)]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("DoodeSprite:scale")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Vector3(1, 1, 1)]
+}
+tracks/2/type = "value"
+tracks/2/imported = false
+tracks/2/enabled = true
+tracks/2/path = NodePath("DoodeSprite:rotation")
+tracks/2/interp = 1
+tracks/2/loop_wrap = true
+tracks/2/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Vector3(0, 0, 0)]
+}
 
 [sub_resource type="Animation" id="Animation_c67ua"]
 resource_name = "float"
@@ -24,26 +63,70 @@ tracks/0/keys = {
 "values": [Vector3(0, 0, 0), Vector3(0, 1, 0)]
 }
 
-[sub_resource type="Animation" id="Animation_1awlc"]
-length = 0.001
+[sub_resource type="Animation" id="Animation_rv80o"]
+resource_name = "spawn"
 tracks/0/type = "value"
 tracks/0/imported = false
 tracks/0/enabled = true
-tracks/0/path = NodePath("DoodeSprite:position")
-tracks/0/interp = 1
+tracks/0/path = NodePath("DoodeSprite:scale")
+tracks/0/interp = 2
 tracks/0/loop_wrap = true
 tracks/0/keys = {
-"times": PackedFloat32Array(0),
-"transitions": PackedFloat32Array(1),
+"times": PackedFloat32Array(0, 0.36666667),
+"transitions": PackedFloat32Array(3.363585, 1),
 "update": 0,
-"values": [Vector3(0, 0, 0)]
+"values": [Vector3(0.1, 0.1, 0.1), Vector3(1, 1, 1)]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("DoodeSprite:position")
+tracks/1/interp = 2
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0, 0.23333335, 0.46666667, 0.7, 1),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1),
+"update": 0,
+"values": [Vector3(0, 0, 0), Vector3(0, -0.5, 0), Vector3(0, 1.2, 0), Vector3(0, 1.2, 0), Vector3(0, 0, 0)]
+}
+tracks/2/type = "value"
+tracks/2/imported = false
+tracks/2/enabled = true
+tracks/2/path = NodePath("DoodeSprite:rotation")
+tracks/2/interp = 2
+tracks/2/loop_wrap = true
+tracks/2/keys = {
+"times": PackedFloat32Array(0, 0.36666667, 0.46666667, 0.56666666, 0.6666667),
+"transitions": PackedFloat32Array(2.5491211, 1.3660405, 1.4142137, 0.7578583, 1),
+"update": 0,
+"values": [Vector3(0, 0, 0), Vector3(0, 0, 0), Vector3(0, 0, 0.17453292), Vector3(0, 0, -0.17453292), Vector3(0, 0, 0)]
 }
 
 [sub_resource type="AnimationLibrary" id="AnimationLibrary_rv80o"]
 _data = {
 &"RESET": SubResource("Animation_1awlc"),
-&"float": SubResource("Animation_c67ua")
+&"float": SubResource("Animation_c67ua"),
+&"spawn": SubResource("Animation_rv80o")
 }
+
+[sub_resource type="AnimationNodeAdd2" id="AnimationNodeAdd2_c67ua"]
+
+[sub_resource type="AnimationNodeAnimation" id="AnimationNodeAnimation_c67ua"]
+animation = &"float"
+
+[sub_resource type="AnimationNodeAnimation" id="AnimationNodeAnimation_1awlc"]
+animation = &"spawn"
+
+[sub_resource type="AnimationNodeBlendTree" id="AnimationNodeBlendTree_yhf7f"]
+graph_offset = Vector2(-285.7446, -0.20133464)
+nodes/output/position = Vector2(226.66667, 133.33333)
+nodes/Animation/node = SubResource("AnimationNodeAnimation_1awlc")
+nodes/Animation/position = Vector2(-106.666664, 66.666664)
+"nodes/Animation 2/node" = SubResource("AnimationNodeAnimation_c67ua")
+"nodes/Animation 2/position" = Vector2(-106.666664, 293.33334)
+nodes/Add2/node = SubResource("AnimationNodeAdd2_c67ua")
+nodes/Add2/position = Vector2(66.666664, 120)
+node_connections = [&"output", 0, &"Add2", &"Add2", 0, &"Animation", &"Add2", 1, &"Animation 2"]
 
 [node name="Doode" type="CharacterBody3D"]
 collision_layer = 0
@@ -62,4 +145,8 @@ texture = ExtResource("2_c67ua")
 libraries = {
 &"": SubResource("AnimationLibrary_rv80o")
 }
-autoplay = "float"
+
+[node name="AnimationTree" type="AnimationTree" parent="."]
+tree_root = SubResource("AnimationNodeBlendTree_yhf7f")
+anim_player = NodePath("../AnimationPlayer")
+parameters/Add2/add_amount = 1.0

@@ -113,7 +113,10 @@ func rotate_area_to_billboard() -> void:
 		node_area.rotate_object_local(Vector3.BACK, camera.rotation.z)
 
 func _on_drawing_space_2d_drawing_is_done() -> void:
-	var drawing : ImageTexture = ImageTexture.create_from_image(node_viewport.get_texture().get_image())
+	#var drawing : ImageTexture = ImageTexture.create_from_image(node_viewport.get_texture().get_image())
+	var used : Rect2i = node_viewport.get_texture().get_image().get_used_rect()
+	var img : Image = node_viewport.get_texture().get_image().get_region(used)
+	var drawing : ImageTexture = ImageTexture.create_from_image(img)
 	drawing_is_done.emit(drawing, position + offset, rotation)
 	queue_free()
 
