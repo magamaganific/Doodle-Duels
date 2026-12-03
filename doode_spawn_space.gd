@@ -102,24 +102,24 @@ func _on_spawn_space_control_size_is_set(space_size: Variant, center: Vector2) -
 	#draw_debug_sphere(offset_origin + final_offset, 1)
 	size_is_set.emit(space_size / 5, final_offset)
 	
-#debug thingi I found:
-func draw_debug_sphere(location, size):
-	# Will usually work, but you might need to adjust this.
-	var scene_root = get_tree().root.get_children()[0]
-	# Create sphere with low detail of size.
-	var sphere = SphereMesh.new()
-	sphere.radial_segments = 4
-	sphere.rings = 4
-	sphere.radius = size
-	sphere.height = size * 2
-	# Bright red material (unshaded).
-	var material = StandardMaterial3D.new()
-	material.albedo_color = Color(1, 0, 0)
-	material.flags_unshaded = true
-	sphere.surface_set_material(0, material)
-	
-	# Add to meshinstance in the right place.
-	var node = MeshInstance3D.new()
-	node.mesh = sphere
-	node.global_transform.origin = location
-	scene_root.add_child(node)
+##debug thingi I found:
+#func draw_debug_sphere(location, size):
+	## Will usually work, but you might need to adjust this.
+	#var scene_root = get_tree().root.get_children()[0]
+	## Create sphere with low detail of size.
+	#var sphere = SphereMesh.new()
+	#sphere.radial_segments = 4
+	#sphere.rings = 4
+	#sphere.radius = size
+	#sphere.height = size * 2
+	## Bright red material (unshaded).
+	#var material = StandardMaterial3D.new()
+	#material.albedo_color = Color(1, 0, 0)
+	#material.flags_unshaded = true
+	#sphere.surface_set_material(0, material)
+	#
+	## Add to meshinstance in the right place.
+	#var node = MeshInstance3D.new()
+	#node.mesh = sphere
+	#node.global_transform.origin = location
+	#scene_root.add_child(node)

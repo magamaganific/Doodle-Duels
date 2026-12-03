@@ -5,6 +5,7 @@ var doodes = []
 const DOODE_SCENE = preload("res://doode.tscn")
 const PAINT_SCENE = preload("res://painting_space_3d.tscn")
 
+
 func _on_doode_spawn_space_size_is_set(space_size: Variant, offset: Variant) -> void:
 	#print("hi from main (size_is_set)")
 	$DoodeSpawnSpace.process_mode = Node.PROCESS_MODE_DISABLED

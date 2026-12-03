@@ -118,7 +118,7 @@ animation = &"float"
 animation = &"spawn"
 
 [sub_resource type="AnimationNodeBlendTree" id="AnimationNodeBlendTree_yhf7f"]
-graph_offset = Vector2(-285.7446, -0.20133464)
+graph_offset = Vector2(-145.72278, -55.835186)
 nodes/output/position = Vector2(226.66667, 133.33333)
 nodes/Animation/node = SubResource("AnimationNodeAnimation_1awlc")
 nodes/Animation/position = Vector2(-106.666664, 66.666664)

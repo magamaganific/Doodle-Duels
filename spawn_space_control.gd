@@ -32,7 +32,7 @@ func _draw() -> void:
 	if origin > Vector2.ZERO:
 		draw_rect(Rect2(origin, end - origin), Color(0.75, 0.75, 0.75, 0.341), false, 1 , false)
 		space_size = end - origin
-		draw_circle(origin + space_size/2, 1, Color(1.0, 0.0, 0.0, 1.0)) #Me permite controlar la posición del recuadro gracias a ver el centro que se usa de origen al crear el mesh3D
+		#draw_circle(origin + space_size/2, 1, Color(1.0, 0.0, 0.0, 1.0)) #Me permite controlar la posición del recuadro gracias a ver el centro que se usa de origen al crear el mesh3D
 	#print("calculation = ", end - origin)
 
 func clear_area():
