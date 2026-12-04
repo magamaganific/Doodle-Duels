@@ -35,7 +35,8 @@ func _draw():
 				polygon.append(interp[nstroke].position)
 				if (polygon.size() > 2):
 					draw_polygon(polygon, [color])
-			draw_polyline(polygon,color, 20)
+			if (polygon.size() > 2):
+				draw_polyline(polygon,color, 20)
 			draw_circle(polygon.front(), 10,color)
 			draw_circle(polygon.back(), 10,color)
 			polygon.clear()

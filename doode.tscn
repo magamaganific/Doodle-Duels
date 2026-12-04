@@ -75,7 +75,7 @@ tracks/0/keys = {
 "times": PackedFloat32Array(0, 0.36666667),
 "transitions": PackedFloat32Array(3.363585, 1),
 "update": 0,
-"values": [Vector3(0.1, 0.1, 0.1), Vector3(1, 1, 1)]
+"values": [Vector3(0.01, 0.01, 0.01), Vector3(1, 1, 1)]
 }
 tracks/1/type = "value"
 tracks/1/imported = false
@@ -118,7 +118,7 @@ animation = &"float"
 animation = &"spawn"
 
 [sub_resource type="AnimationNodeBlendTree" id="AnimationNodeBlendTree_yhf7f"]
-graph_offset = Vector2(-145.72278, -55.835186)
+graph_offset = Vector2(-646.46906, 48.482098)
 nodes/output/position = Vector2(226.66667, 133.33333)
 nodes/Animation/node = SubResource("AnimationNodeAnimation_1awlc")
 nodes/Animation/position = Vector2(-106.666664, 66.666664)
@@ -145,6 +145,7 @@ texture = ExtResource("2_c67ua")
 libraries = {
 &"": SubResource("AnimationLibrary_rv80o")
 }
+autoplay = "spawn"
 
 [node name="AnimationTree" type="AnimationTree" parent="."]
 tree_root = SubResource("AnimationNodeBlendTree_yhf7f")

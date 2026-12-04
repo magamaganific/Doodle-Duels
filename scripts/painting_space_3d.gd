@@ -117,11 +117,12 @@ func _on_drawing_space_2d_drawing_is_done() -> void:
 	var used : Rect2i = node_viewport.get_texture().get_image().get_used_rect()
 	var img : Image = node_viewport.get_texture().get_image().get_region(used)
 	var drawing : ImageTexture = ImageTexture.create_from_image(img)
-	var tween = create_tween()
+	var tween = create_tween().set_parallel(true)
 	#tween.tween_property(node_quad.mesh as QuadMesh, "size" , Vector2.ZERO, 0.3)
-	tween.tween_property(node_quad, "scale", Vector3.ONE / 10 , 0.5)
-	drawing_is_done.emit(drawing, position + offset, rotation)
+	tween.tween_property(node_quad, "scale", Vector3.ONE / 100 , 0.5)
+	tween.tween_property(node_quad, "rotation", Vector3(0,0,1) , 0.5)
 	await tween.finished
+	drawing_is_done.emit(drawing, position + offset, rotation)
 	queue_free()
 
 

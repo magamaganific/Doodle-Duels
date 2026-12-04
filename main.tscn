@@ -58,16 +58,24 @@ spot_attenuation = 0.1
 transform = Transform3D(1, 0, 0, 0, 0.96789813, 0.25134298, 0, -0.25134298, 0.96789813, 0, 151.38615, 185.75)
 fov = 35.7
 
-[node name="StaticBody3D" type="StaticBody3D" parent="3DEnvironment"]
-
-[node name="CollisionShape3D" type="CollisionShape3D" parent="3DEnvironment/StaticBody3D"]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 48.2107, 3.141327)
-shape = SubResource("BoxShape3D_1bvp3")
-
 [node name="DoodeSpawnSpace" parent="." instance=ExtResource("6_7mycd")]
 transform = Transform3D(1, 0, 0, 0, 0.9799247, 0.19936794, 0, -0.19936794, 0.9799247, 0, 110.560074, -41.57106)
 
 [node name="PaletteView" parent="." instance=ExtResource("4_lquwl")]
 transform = Transform3D(0.9246325, -0.098573975, 0.3678831, 0, 0.96592593, 0.25881907, -0.38086066, -0.23931253, 0.8931265, -89.18048, 73.2289, -21.501652)
+
+[node name="Table" type="StaticBody3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 48, 2.9403248)
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Table"]
+shape = SubResource("BoxShape3D_1bvp3")
+
+[node name="Area3D" type="Area3D" parent="Table"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 5.0202637, 0)
+collision_layer = 0
+
+[node name="CollisionPolygon3D" type="CollisionPolygon3D" parent="Table/Area3D"]
+depth = 60.0
+polygon = PackedVector2Array(74.719574, 0.9058304, 119.75752, 43.03325, 120.1935, 115.111725, -120.01962, 115.54767, -119.72897, 43.03325, -75.40654, 0.018684387, -0.5669975, -0.70791245)
 
 [connection signal="size_is_set" from="DoodeSpawnSpace" to="." method="_on_doode_spawn_space_size_is_set"]

@@ -8,8 +8,6 @@ var origin : Vector2 = Vector2.ZERO
 var end : Vector2 = Vector2.ZERO
 
 func _process(_delta):
-	if Input.is_action_just_released("Enter"):
-		clear_area()
 	if Input.is_action_just_pressed("LeftClick") and is_mouse_inside:
 		origin = get_local_mouse_position()
 		#print("doode space origin set to:", origin)
