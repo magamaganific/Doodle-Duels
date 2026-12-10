@@ -11,14 +11,14 @@ var active = false
 @export var is_mouse_inside = false
 
 func _process(_delta):
-	if Input.is_mouse_button_pressed(MOUSE_BUTTON_LEFT) and is_mouse_inside and get_global_mouse_position() != prevpoint: # and Main.is_mouse_inside 
+	if Input.is_mouse_button_pressed(MOUSE_BUTTON_LEFT) and is_mouse_inside and get_global_mouse_position() != prevpoint: # and Globals.is_mouse_inside 
 		if interpolate[strokes].position == Vector2(-1, -1):
 			interpolate[strokes].position = get_global_mouse_position()
 			interpolate.append(Rect2(Vector2(-1, -1), Vector2(-1, -1)))
 			fill_stroke.append(fill_is_active)
 			#print("Start position[",strokes,"]", interpolate[strokes].position)
 		points_drawn.append(get_global_mouse_position())
-		colors_used.append(Main.color)
+		colors_used.append(Globals.color)
 		prevpoint = get_global_mouse_position()
 		queue_redraw()
 	if (Input.is_action_just_released("LeftClick") and interpolate[strokes].position != Vector2(-1, -1)): # \

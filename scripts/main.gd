@@ -1,9 +1,21 @@
 extends Node
 
-var color = Color(0.0, 0.0, 0.0, 1.0) #variable global, para que el cambio de color con la paleta afecte al trazo en el espacio de dibujo
 var doodes = []
+var enemies = []
 const DOODE_SCENE = preload("res://doode.tscn")
 const PAINT_SCENE = preload("res://painting_space_3d.tscn")
+
+func _unhandled_input(event: InputEvent) -> void:
+	if event.is_action_pressed("SpawnEnemy"):
+		var enemy : Node3D = DOODE_SCENE.instantiate()
+		var location = get_node("SpawnPath/SpawnLocation")
+		location.progress_ratio = randf()
+		var pos = location.position
+		enemy.initialize(0, pos, Vector3.ZERO)
+		add_child(enemy)
+		enemies.append(enemy)
+	#if event.is_action("EraseEnemies"):
+		#enemies[0].queue_free()
 
 func _on_doode_spawn_space_size_is_set(space_size: Variant, offset: Variant) -> void:
 	#print("hi from main (size_is_set)")
@@ -23,6 +35,7 @@ func _on_drawing_is_done(drawing : ImageTexture, rot):
 	var pos = location.position
 	doode.initialize(drawing, pos, rot)
 	add_child(doode)
+	doodes.append(doode)
 	#var spawn = 
 	#doode.position =
 

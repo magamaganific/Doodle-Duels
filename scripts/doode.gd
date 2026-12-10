@@ -27,11 +27,11 @@ func _physics_process(delta: float) -> void:
 	move_and_slide()
 
 func _process(_delta: float):
-		
 	pass
 
-func initialize(drawing : ImageTexture, start_position, start_rotation):
-	$DoodeSprite.texture = drawing
+func initialize(drawing, start_position, start_rotation):
+	if drawing is ImageTexture:
+		$DoodeSprite.texture = drawing
 	position = start_position #+ Vector3(0, 0, 10)
 	rotation =  start_rotation
 	collision_size = Vector3($DoodeSprite.texture.get_size().x / 10, $DoodeSprite.texture.get_size().y / 10, 10)
