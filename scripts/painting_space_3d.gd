@@ -4,7 +4,7 @@ extends Node3D
 # NOTE: Este código está en MAYORIA directamente copiado de la demo de gui_panel_3d de godot #
 # ########################################################################################## #
 
-signal drawing_is_done(drawing : ImageTexture, pos, rot)
+signal drawing_is_done(drawing : ImageTexture, rot)
 signal cancel_drawing
 
 var is_mouse_inside := false
@@ -122,7 +122,7 @@ func _on_drawing_space_2d_drawing_is_done() -> void:
 	tween.tween_property(node_quad, "scale", Vector3.ONE / 100 , 0.5)
 	tween.tween_property(node_quad, "rotation", Vector3(0,0,1) , 0.5)
 	await tween.finished
-	drawing_is_done.emit(drawing, position + offset, rotation)
+	drawing_is_done.emit(drawing, rotation)
 	queue_free()
 
 

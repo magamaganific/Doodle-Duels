@@ -4,7 +4,13 @@ signal drawing_is_done
 signal cancel_drawing
 @onready var p_contr := $CanvasLayer/CanvasPaintControl
 
+func _ready():
+	if get_local_mouse_position() != Vector2.ZERO:
+		$CanvasLayer/CanvasPaintControl.is_mouse_inside = true
+
 func _process(_delta):
+	if Input.is_action_just_pressed("Erase"):
+		cancel_drawing.emit()
 	if Input.is_action_just_pressed("Enter"):
 		#print("Enter")
 		if p_contr.points_drawn.size() < 1:

@@ -1,7 +1,7 @@
 [gd_scene load_steps=9 format=3 uid="uid://bk2alk33l281d"]
 
 [ext_resource type="Script" uid="uid://pjhw8d5w0sfn" path="res://spawn_space_control.gd" id="1_ga5tv"]
-[ext_resource type="Script" uid="uid://c83f6sdm7vl4a" path="res://doode_spawn_space.gd" id="1_xdeag"]
+[ext_resource type="Script" uid="uid://c83f6sdm7vl4a" path="res://scripts/doode_spawn_space.gd" id="1_xdeag"]
 [ext_resource type="Script" uid="uid://nc6ea1mfnwcs" path="res://spawn_space_gui.gd" id="2_fi322"]
 
 [sub_resource type="StandardMaterial3D" id="StandardMaterial3D_xdeag"]
@@ -46,5 +46,7 @@ anchors_preset = 0
 offset_right = 40.0
 offset_bottom = 40.0
 script = ExtResource("1_ga5tv")
+size_min = -300
+size_max = 300
 
 [connection signal="size_is_set" from="SpawnSpaceGUI/SpawnSpaceControl" to="." method="_on_spawn_space_control_size_is_set"]

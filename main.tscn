@@ -1,4 +1,4 @@
-[gd_scene load_steps=9 format=3 uid="uid://oiq5kn4t1mxm"]
+[gd_scene load_steps=10 format=3 uid="uid://oiq5kn4t1mxm"]
 
 [ext_resource type="Script" uid="uid://bomfsupuoa3gc" path="res://scripts/main.gd" id="1_1bvp3"]
 [ext_resource type="ArrayMesh" uid="uid://bda7jqer3grs5" path="res://art/room_and_canvas/room_and_canvas.obj" id="2_1bvp3"]
@@ -28,6 +28,14 @@ fog_depth_curve = 5.656856
 [sub_resource type="BoxShape3D" id="BoxShape3D_1bvp3"]
 size = Vector3(150, 10, 60)
 
+[sub_resource type="Curve3D" id="Curve3D_1bvp3"]
+bake_interval = 166.96
+_data = {
+"points": PackedVector3Array(0, 0, 0, 0, 0, 0, -68.09622, 91.04676, 0, 0, 0, 0, 0, 0, 0, -49.19002, 156.20367, 0, 0, 0, 0, 0, 0, 0, -23.447697, 94.89208, 0, 0, 0, 0, 0, 0, 0, 1.0128355, 157.48546, 0, 0, 0, 0, 0, 0, 0, 25.900654, 94.46482, 0, 0, 0, 0, 0, 0, 0, 48.652164, 156.52412, 0, 0, 0, 0, 0, 0, 0, 70.655975, 92.008095, 0),
+"tilts": PackedFloat32Array(0, 0, 0, 0, 0, 0, 0)
+}
+point_count = 7
+
 [node name="main" type="Node"]
 script = ExtResource("1_1bvp3")
 
@@ -42,6 +50,7 @@ mesh = ExtResource("2_1bvp3")
 
 [node name="CanvasLight" type="SpotLight3D" parent="3DEnvironment"]
 transform = Transform3D(1, 0, 0, 0, 0.35494378, 0.93488765, 0, -0.93488765, 0.35494378, 0, 314.162, 55.564987)
+light_bake_mode = 1
 shadow_enabled = true
 spot_range = 800.0
 spot_attenuation = 0.5
@@ -50,6 +59,7 @@ spot_attenuation = 0.5
 transform = Transform3D(1, 0, 0, 0, -0.75221944, 0.65891266, 0, -0.65891266, -0.75221944, 0, 275.10834, -436.15073)
 light_size = 1.0
 light_specular = 16.0
+light_bake_mode = 1
 shadow_enabled = true
 spot_range = 800.0
 spot_attenuation = 0.1
@@ -67,15 +77,24 @@ transform = Transform3D(0.9246325, -0.098573975, 0.3678831, 0, 0.96592593, 0.258
 [node name="Table" type="StaticBody3D" parent="."]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 48, 2.9403248)
 
-[node name="CollisionShape3D" type="CollisionShape3D" parent="Table"]
+[node name="TableCollision" type="CollisionShape3D" parent="Table"]
 shape = SubResource("BoxShape3D_1bvp3")
 
-[node name="Area3D" type="Area3D" parent="Table"]
+[node name="PlayArea" type="Area3D" parent="Table"]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 5.0202637, 0)
 collision_layer = 0
 
-[node name="CollisionPolygon3D" type="CollisionPolygon3D" parent="Table/Area3D"]
+[node name="PlayAreaCollision" type="CollisionPolygon3D" parent="Table/PlayArea"]
 depth = 60.0
 polygon = PackedVector2Array(74.719574, 0.9058304, 119.75752, 43.03325, 120.1935, 115.111725, -120.01962, 115.54767, -119.72897, 43.03325, -75.40654, 0.018684387, -0.5669975, -0.70791245)
+
+[node name="SpawnPath" type="Path3D" parent="."]
+curve = SubResource("Curve3D_1bvp3")
+
+[node name="SpawnLocation" type="PathFollow3D" parent="SpawnPath"]
+transform = Transform3D(-4.371139e-08, -0.960387, -0.27866983, 0, 0.27866983, -0.960387, 1, -4.197985e-08, -1.21810455e-08, -68.09622, 91.04676, 0)
+
+[node name="MultiplayerSpawner" type="MultiplayerSpawner" parent="."]
+spawn_path = NodePath("../SpawnPath")
 
 [connection signal="size_is_set" from="DoodeSpawnSpace" to="." method="_on_doode_spawn_space_size_is_set"]

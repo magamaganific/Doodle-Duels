@@ -5,7 +5,6 @@ var doodes = []
 const DOODE_SCENE = preload("res://doode.tscn")
 const PAINT_SCENE = preload("res://painting_space_3d.tscn")
 
-
 func _on_doode_spawn_space_size_is_set(space_size: Variant, offset: Variant) -> void:
 	#print("hi from main (size_is_set)")
 	$DoodeSpawnSpace.process_mode = Node.PROCESS_MODE_DISABLED
@@ -16,15 +15,54 @@ func _on_doode_spawn_space_size_is_set(space_size: Variant, offset: Variant) -> 
 	painting.cancel_drawing.connect(_drawing_canceled)
 	painting.drawing_is_done.connect(_on_drawing_is_done)
 
-func _on_drawing_is_done(drawing : ImageTexture, pos, rot):
+func _on_drawing_is_done(drawing : ImageTexture, rot):
 	$DoodeSpawnSpace.process_mode = Node.PROCESS_MODE_ALWAYS
 	var doode : Node3D = DOODE_SCENE.instantiate()
+	var location = get_node("SpawnPath/SpawnLocation")
+	location.progress_ratio = randf()
+	var pos = location.position
 	doode.initialize(drawing, pos, rot)
 	add_child(doode)
 	#var spawn = 
-	#doode.position = 
+	#doode.position =
 
 func _drawing_canceled():
 	print("drawing canceled")
 	$DoodeSpawnSpace.process_mode = Node.PROCESS_MODE_ALWAYS
 	$DoodeSpawnSpace.find_child("SpawnSpaceControl").clear_area()
+
+
+########### probando a hacer multijugador #################
+
+#const PORT = 7777
+#const MAX_PLAYERS = 2
+#
+#func host_game() -> void:
+	#var peer = ENetMultiplayerPeer.new()
+	#var error = peer.create_server(PORT, MAX_PLAYERS)
+	#if error != OK:
+		#push_error("No se pudo conectar al servidor: " + str(error))
+		#return
+	#multiplayer.multiplayer_peer = peer
+	#print("servidor escuchando en el puerto ", PORT)
+#
+#func join_game(address: String)  -> void:
+	#var peer = ENetMultiplayerPeer.new()
+	#var error = peer.create_client(address, PORT)
+	#if error != OK:
+		#push_error("No se pudo conectar: " + str(error))
+		#return
+	#multiplayer.multiplayer_peer = peer
+	#print("conectado a ", address)
+#
+#func _on_peer_connected(_id: int):
+	#print("Jugador conectado")
+#
+#func _on_peer_disconnected(_id: int):
+	#print("Jugador desconectado")
+#
+#func _ready():
+	#multiplayer.peer_connected.connect(_on_peer_connected)
+	#multiplayer.peer_disconnected.connect(_on_peer_disconnected)
+
+########### probando a hacer multijugador #################

@@ -366,6 +366,7 @@ theme_override_styles/normal = SubResource("StyleBoxEmpty_g3x6q")
 theme_override_styles/pressed = SubResource("StyleBoxEmpty_548ho")
 theme_override_styles/hover = SubResource("StyleBoxFlat_fr8q3")
 theme_override_styles/focus = SubResource("StyleBoxFlat_p1e6p")
+text = "1"
 
 [node name="white" type="Button" parent="PaletteViewport/PaletteControl"]
 layout_mode = 0
@@ -377,6 +378,7 @@ theme_override_styles/normal = SubResource("StyleBoxEmpty_g3x6q")
 theme_override_styles/pressed = SubResource("StyleBoxEmpty_548ho")
 theme_override_styles/hover = SubResource("StyleBoxFlat_g3x6q")
 theme_override_styles/focus = SubResource("StyleBoxFlat_p1e6p")
+text = "2"
 
 [node name="red" type="Button" parent="PaletteViewport/PaletteControl"]
 layout_mode = 0
@@ -388,6 +390,7 @@ theme_override_styles/normal = SubResource("StyleBoxEmpty_g3x6q")
 theme_override_styles/pressed = SubResource("StyleBoxEmpty_548ho")
 theme_override_styles/hover = SubResource("StyleBoxFlat_l1wow")
 theme_override_styles/focus = SubResource("StyleBoxFlat_p1e6p")
+text = "3"
 
 [node name="orange" type="Button" parent="PaletteViewport/PaletteControl"]
 layout_mode = 0
@@ -399,6 +402,7 @@ theme_override_styles/normal = SubResource("StyleBoxEmpty_g3x6q")
 theme_override_styles/pressed = SubResource("StyleBoxEmpty_548ho")
 theme_override_styles/hover = SubResource("StyleBoxFlat_548ho")
 theme_override_styles/focus = SubResource("StyleBoxFlat_p1e6p")
+text = "4"
 
 [node name="yellow" type="Button" parent="PaletteViewport/PaletteControl"]
 layout_mode = 0
@@ -410,6 +414,7 @@ theme_override_styles/normal = SubResource("StyleBoxEmpty_g3x6q")
 theme_override_styles/pressed = SubResource("StyleBoxEmpty_548ho")
 theme_override_styles/hover = SubResource("StyleBoxFlat_tcky2")
 theme_override_styles/focus = SubResource("StyleBoxFlat_p1e6p")
+text = "5"
 
 [node name="green" type="Button" parent="PaletteViewport/PaletteControl"]
 layout_mode = 0
@@ -421,6 +426,7 @@ theme_override_styles/normal = SubResource("StyleBoxEmpty_g3x6q")
 theme_override_styles/pressed = SubResource("StyleBoxEmpty_548ho")
 theme_override_styles/hover = SubResource("StyleBoxFlat_sbvjm")
 theme_override_styles/focus = SubResource("StyleBoxFlat_p1e6p")
+text = "6"
 
 [node name="blue" type="Button" parent="PaletteViewport/PaletteControl"]
 layout_mode = 0
@@ -432,6 +438,7 @@ theme_override_styles/normal = SubResource("StyleBoxEmpty_g3x6q")
 theme_override_styles/pressed = SubResource("StyleBoxEmpty_548ho")
 theme_override_styles/hover = SubResource("StyleBoxFlat_8rjrk")
 theme_override_styles/focus = SubResource("StyleBoxFlat_p1e6p")
+text = "7"
 
 [node name="purple" type="Button" parent="PaletteViewport/PaletteControl"]
 layout_mode = 0
@@ -443,6 +450,7 @@ theme_override_styles/normal = SubResource("StyleBoxEmpty_g3x6q")
 theme_override_styles/pressed = SubResource("StyleBoxEmpty_548ho")
 theme_override_styles/hover = SubResource("StyleBoxFlat_j00cu")
 theme_override_styles/focus = SubResource("StyleBoxFlat_p1e6p")
+text = "8"
 
 [node name="PaletteArea" type="MeshInstance3D" parent="."]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 22.865, 2.482)

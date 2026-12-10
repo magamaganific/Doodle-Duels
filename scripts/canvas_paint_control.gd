@@ -8,7 +8,7 @@ var fill_stroke = []
 var interpolate = [Rect2(Vector2(-1, -1), Vector2(-1, -1))]
 var prevpoint = interpolate[0].position
 var active = false
-@export var is_mouse_inside = true
+@export var is_mouse_inside = false
 
 func _process(_delta):
 	if Input.is_mouse_button_pressed(MOUSE_BUTTON_LEFT) and is_mouse_inside and get_global_mouse_position() != prevpoint: # and Main.is_mouse_inside 

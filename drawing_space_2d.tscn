@@ -1,6 +1,6 @@
 [gd_scene load_steps=4 format=3 uid="uid://cmcwtioxohtee"]
 
-[ext_resource type="Script" uid="uid://d3hjcuwwo0by5" path="res://drawing_space_2d.gd" id="1_fsqdm"]
+[ext_resource type="Script" uid="uid://d3hjcuwwo0by5" path="res://scripts/drawing_space_2d.gd" id="1_fsqdm"]
 [ext_resource type="Script" uid="uid://brskah24wr0wa" path="res://scripts/canvas_paint_control.gd" id="1_ib8fx"]
 [ext_resource type="Script" uid="uid://cmd52f30cithy" path="res://rasterize_canvas_control.gd" id="2_4e85p"]
 
