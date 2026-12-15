@@ -31,6 +31,7 @@ surface_material_override/0 = SubResource("StandardMaterial3D_pmnf7")
 
 [node name="Area3D" type="Area3D" parent="CanvasArea"]
 transform = Transform3D(1, 0, 0, 0, 1.4901161e-08, -0.9999997, 0, 0.9999997, 1.4901161e-08, 0, 0, 0)
+collision_priority = 2.0
 
 [node name="CollisionShape3D" type="CollisionShape3D" parent="CanvasArea/Area3D"]
 shape = SubResource("BoxShape3D_pmnf7")

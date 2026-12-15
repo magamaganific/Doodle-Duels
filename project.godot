@@ -52,6 +52,12 @@ EraseEnemies={
 ]
 }
 
+[layer_names]
+
+3d_physics/layer_1="doode"
+3d_physics/layer_2="canvas"
+3d_physics/layer_3="world"
+
 [rendering]
 
 renderer/rendering_method="gl_compatibility"

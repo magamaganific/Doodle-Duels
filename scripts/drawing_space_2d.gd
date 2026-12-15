@@ -19,6 +19,7 @@ func _process(_delta):
 			var vars = [p_contr.points_drawn, p_contr.strokes,\
 						 p_contr.interpolate, p_contr.prevpoint]
 			$CanvasLayer2/RasterizeCanvasControl.fill(vars)
+			#print("Points drawn: ",p_contr.points_drawn.size(), "\nStrokes: ", vars[1], "\nInterpolate: ", vars[2])
 			await RenderingServer.frame_post_draw
 			drawing_is_done.emit()
 	if Input.is_action_just_pressed("RightClick"):

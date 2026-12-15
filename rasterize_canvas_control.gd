@@ -31,7 +31,7 @@ func _draw():
 			#draw_line(prepoi, point,color, 20)
 		if nstroke < strks and point == interp[nstroke].size:
 			acti = false
-			if !Geometry2D.triangulate_polygon(polygon).is_empty():
+			if Geometry2D.triangulate_polygon(polygon).size() > 0:
 				polygon.append(interp[nstroke].position)
 				if (polygon.size() > 2):
 					draw_polygon(polygon, [color])

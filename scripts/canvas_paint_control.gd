@@ -41,7 +41,7 @@ func _draw():
 			polygon.append(point)
 		if nstroke < strokes and point == interpolate[nstroke].size:
 			active = false
-			if !Geometry2D.triangulate_polygon(polygon).is_empty() and fill_stroke[nstroke]:
+			if Geometry2D.triangulate_polygon(polygon).size() > 0 and fill_stroke[nstroke]:
 				if (polygon.size() > 2):
 					draw_line(polygon.front(), polygon.back(), colors_used[i], 10)
 					polygon.append(interpolate[nstroke].position)

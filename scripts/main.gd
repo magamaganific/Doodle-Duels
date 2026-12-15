@@ -14,8 +14,14 @@ func _unhandled_input(event: InputEvent) -> void:
 		enemy.initialize(0, pos, Vector3.ZERO)
 		add_child(enemy)
 		enemies.append(enemy)
-	#if event.is_action("EraseEnemies"):
-		#enemies[0].queue_free()
+	if event.is_action_pressed("EraseEnemies"):
+		print("Erased")
+		for enemy in enemies:
+			if enemy != null:
+				enemy.queue_free()
+		for doode in doodes:
+			if doode != null:
+				doode.queue_free()
 
 func _on_doode_spawn_space_size_is_set(space_size: Variant, offset: Variant) -> void:
 	#print("hi from main (size_is_set)")
