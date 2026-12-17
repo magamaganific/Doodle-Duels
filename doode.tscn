@@ -264,10 +264,19 @@ parameters/walk/current_index = 0
 
 [node name="EnemyDetector" type="Area3D" parent="."]
 collision_layer = 0
-collision_mask = 0
 input_ray_pickable = false
+monitorable = false
 
 [node name="DetectionArea" type="CollisionShape3D" parent="EnemyDetector"]
 shape = SubResource("CylinderShape3D_c67ua")
 
 [node name="NavigationAgent3D" type="NavigationAgent3D" parent="."]
+navigation_layers = 0
+avoidance_layers = 0
+avoidance_mask = 0
+
+[node name="ID" type="Label3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 12.211151, 0)
+text = "Random Doode"
+font_size = 800
+outline_size = 127

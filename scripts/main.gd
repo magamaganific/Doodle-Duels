@@ -11,7 +11,7 @@ func _unhandled_input(event: InputEvent) -> void:
 		var location = get_node("SpawnPath/SpawnLocation")
 		location.progress_ratio = randf()
 		var pos = location.position
-		enemy.initialize(0, pos, Vector3.ZERO)
+		enemy.initialize(0, pos, Vector3.ZERO, doodes.size())
 		add_child(enemy)
 		enemies.append(enemy)
 	if event.is_action_pressed("EraseEnemies"):
@@ -39,7 +39,7 @@ func _on_drawing_is_done(drawing : ImageTexture, rot):
 	var location = get_node("SpawnPath/SpawnLocation")
 	location.progress_ratio = randf()
 	var pos = location.position
-	doode.initialize(drawing, pos, rot)
+	doode.initialize(drawing, pos, rot, doodes.size())
 	add_child(doode)
 	doodes.append(doode)
 	#var spawn = 
