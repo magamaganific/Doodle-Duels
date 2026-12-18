@@ -5,15 +5,24 @@ var enemies = []
 const DOODE_SCENE = preload("res://doode.tscn")
 const PAINT_SCENE = preload("res://painting_space_3d.tscn")
 
+#-------------------------------------------------
+func spawn_doode(drawing:ImageTexture, atk, hp) -> Node3D:
+	var doode : Node3D = DOODE_SCENE.instantiate()
+	var location = get_node("SpawnPath/SpawnLocation")
+	location.progress_ratio = randf()
+	var pos : Vector3 = location.position
+	doode.position = pos
+	doode.id = doodes.size()
+	doode.atk = atk
+	doode.hp = hp
+	doode.initialize(drawing)
+	add_child(doode)
+	return doode
+#-------------------------------------------------
+
 func _unhandled_input(event: InputEvent) -> void:
 	if event.is_action_pressed("SpawnEnemy"):
-		var enemy : Node3D = DOODE_SCENE.instantiate()
-		var location = get_node("SpawnPath/SpawnLocation")
-		location.progress_ratio = randf()
-		var pos = location.position
-		enemy.initialize(0, pos, Vector3.ZERO, doodes.size())
-		add_child(enemy)
-		enemies.append(enemy)
+		enemies.append(spawn_doode(null, 100, 100))
 	if event.is_action_pressed("EraseEnemies"):
 		print("Erased")
 		for enemy in enemies:
@@ -33,15 +42,9 @@ func _on_doode_spawn_space_size_is_set(space_size: Variant, offset: Variant) -> 
 	painting.cancel_drawing.connect(_drawing_canceled)
 	painting.drawing_is_done.connect(_on_drawing_is_done)
 
-func _on_drawing_is_done(drawing : ImageTexture, rot):
+func _on_drawing_is_done(drawing : ImageTexture, atk, hp):
 	$DoodeSpawnSpace.process_mode = Node.PROCESS_MODE_ALWAYS
-	var doode : Node3D = DOODE_SCENE.instantiate()
-	var location = get_node("SpawnPath/SpawnLocation")
-	location.progress_ratio = randf()
-	var pos = location.position
-	doode.initialize(drawing, pos, rot, doodes.size())
-	add_child(doode)
-	doodes.append(doode)
+	doodes.append(spawn_doode(drawing, atk, hp))
 	#var spawn = 
 	#doode.position =
 
@@ -49,6 +52,11 @@ func _drawing_canceled():
 	print("drawing canceled")
 	$DoodeSpawnSpace.process_mode = Node.PROCESS_MODE_ALWAYS
 	$DoodeSpawnSpace.find_child("SpawnSpaceControl").clear_area()
+
+func _on_play_area_body_exited(body: Node3D) -> void:
+	if body.is_in_group("doode") and body.hp > 0:
+		body.bounce_back_to_play_area()
+		#print(body.name, " left the play area")
 
 
 ########### probando a hacer multijugador #################

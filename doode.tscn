@@ -1,11 +1,13 @@
-[gd_scene load_steps=19 format=3 uid="uid://bbda7el3fc6qt"]
+[gd_scene load_steps=20 format=3 uid="uid://bbda7el3fc6qt"]
 
 [ext_resource type="Script" uid="uid://cfhx6d8coojo2" path="res://scripts/doode.gd" id="1_dsdwo"]
 [ext_resource type="Texture2D" uid="uid://dw3aukseeyxrc" path="res://art/icon.svg" id="2_c67ua"]
+[ext_resource type="Script" uid="uid://bje48jofb4546" path="res://label_3d.gd" id="3_1awlc"]
 
-[sub_resource type="BoxShape3D" id="BoxShape3D_0v1dy"]
+[sub_resource type="CapsuleShape3D" id="CapsuleShape3D_c67ua"]
 resource_local_to_scene = true
-size = Vector3(12, 11.81546, 3.0268555)
+radius = 6.0
+height = 12.0
 
 [sub_resource type="Animation" id="Animation_1awlc"]
 length = 0.001
@@ -238,7 +240,7 @@ script = ExtResource("1_dsdwo")
 
 [node name="DoodeCollision" type="CollisionShape3D" parent="."]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.32276917, 0)
-shape = SubResource("BoxShape3D_0v1dy")
+shape = SubResource("CapsuleShape3D_c67ua")
 
 [node name="DoodeSprite" type="Sprite3D" parent="."]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.7, 0)
@@ -270,13 +272,18 @@ monitorable = false
 [node name="DetectionArea" type="CollisionShape3D" parent="EnemyDetector"]
 shape = SubResource("CylinderShape3D_c67ua")
 
-[node name="NavigationAgent3D" type="NavigationAgent3D" parent="."]
-navigation_layers = 0
-avoidance_layers = 0
-avoidance_mask = 0
-
 [node name="ID" type="Label3D" parent="."]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 12.211151, 0)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 0.9558463)
+pixel_size = 0.1
+render_priority = 1
+outline_render_priority = 0
 text = "Random Doode"
-font_size = 800
-outline_size = 127
+font_size = 20
+outline_size = 10
+
+[node name="Label3D" type="Label3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 9.442163, 0.80725956)
+pixel_size = 0.1
+text = "hp:"
+font_size = 20
+script = ExtResource("3_1awlc")
