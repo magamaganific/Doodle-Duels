@@ -196,6 +196,7 @@ animation = &"float"
 animation = &"spawn"
 
 [sub_resource type="AnimationNodeTransition" id="AnimationNodeTransition_rv80o"]
+xfade_time = 0.5
 input_0/name = "Idle"
 input_0/auto_advance = false
 input_0/break_loop_at_end = false
@@ -210,7 +211,7 @@ animation = &"walk"
 
 [sub_resource type="AnimationNodeBlendTree" id="AnimationNodeBlendTree_yhf7f"]
 resource_local_to_scene = true
-graph_offset = Vector2(-729.5037, 268.23032)
+graph_offset = Vector2(-637.2373, 49.84135)
 nodes/output/position = Vector2(146.66667, 213.33333)
 nodes/Death/node = SubResource("AnimationNodeAnimation_1awlc")
 nodes/Death/position = Vector2(-293.33334, 373.33334)
@@ -224,9 +225,9 @@ nodes/walking/node = SubResource("AnimationNodeAnimation_22rko")
 nodes/walking/position = Vector2(-506.66666, 373.33334)
 nodes/Idle/node = SubResource("AnimationNodeAdd2_c67ua")
 nodes/Idle/position = Vector2(-506.66666, 120)
-nodes/walk/node = SubResource("AnimationNodeTransition_rv80o")
-nodes/walk/position = Vector2(-293.33334, 120)
-node_connections = [&"output", 0, &"BlendDeath", &"BlendDeath", 0, &"walk", &"BlendDeath", 1, &"Death", &"Idle", 0, &"Spawn", &"Idle", 1, &"Float", &"walk", 0, &"Idle", &"walk", 1, &"walking"]
+nodes/State/node = SubResource("AnimationNodeTransition_rv80o")
+nodes/State/position = Vector2(-293.33334, 120)
+node_connections = [&"output", 0, &"BlendDeath", &"BlendDeath", 0, &"State", &"BlendDeath", 1, &"Death", &"Idle", 0, &"Spawn", &"Idle", 1, &"Float", &"State", 0, &"Idle", &"State", 1, &"walking"]
 
 [sub_resource type="CylinderShape3D" id="CylinderShape3D_c67ua"]
 resource_local_to_scene = true
@@ -244,9 +245,12 @@ shape = SubResource("CapsuleShape3D_c67ua")
 
 [node name="DoodeSprite" type="Sprite3D" parent="."]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.7, 0)
+ignore_occlusion_culling = true
 pixel_size = 0.1
 shaded = true
+no_depth_test = true
 alpha_cut = 2
+render_priority = 1
 texture = ExtResource("2_c67ua")
 
 [node name="AnimationPlayer" type="AnimationPlayer" parent="."]
@@ -260,9 +264,9 @@ tree_root = SubResource("AnimationNodeBlendTree_yhf7f")
 anim_player = NodePath("../AnimationPlayer")
 parameters/BlendDeath/blend_amount = 0.0
 parameters/Idle/add_amount = 1.0
-parameters/walk/current_state = "Idle"
-parameters/walk/transition_request = ""
-parameters/walk/current_index = 0
+parameters/State/current_state = "Idle"
+parameters/State/transition_request = ""
+parameters/State/current_index = 0
 
 [node name="EnemyDetector" type="Area3D" parent="."]
 collision_layer = 0
@@ -281,9 +285,17 @@ text = "Random Doode"
 font_size = 20
 outline_size = 10
 
-[node name="Label3D" type="Label3D" parent="."]
+[node name="Data" type="Label3D" parent="."]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 9.442163, 0.80725956)
 pixel_size = 0.1
-text = "hp:"
+text = "ATK:
+HP:
+SPEED: "
 font_size = 20
 script = ExtResource("3_1awlc")
+
+[node name="Timer" type="Timer" parent="."]
+wait_time = 5.0
+autostart = true
+
+[connection signal="timeout" from="Timer" to="." method="_on_timer_timeout"]

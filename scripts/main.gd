@@ -4,6 +4,7 @@ var doodes = []
 var enemies = []
 const DOODE_SCENE = preload("res://doode.tscn")
 const PAINT_SCENE = preload("res://painting_space_3d.tscn")
+@onready var nav_space : NavigationRegion3D = $"3DEnvironment/NavigationRegion3D"
 
 #-------------------------------------------------
 func spawn_doode(drawing:ImageTexture, atk, hp) -> Node3D:
@@ -15,14 +16,21 @@ func spawn_doode(drawing:ImageTexture, atk, hp) -> Node3D:
 	doode.id = doodes.size()
 	doode.atk = atk
 	doode.hp = hp
+	doode.movement_speed -= hp / 100
 	doode.initialize(drawing)
+	doode.get_random_target_position.connect(_get_random_target_position)
 	add_child(doode)
 	return doode
+
+func _get_random_target_position(doode : Node3D):
+	if doode.is_in_group("doode"):
+		doode.target_position = NavigationServer3D.region_get_random_point(nav_space, 1, false)
+
 #-------------------------------------------------
 
 func _unhandled_input(event: InputEvent) -> void:
 	if event.is_action_pressed("SpawnEnemy"):
-		enemies.append(spawn_doode(null, 100, 100))
+		enemies.append(spawn_doode(null, 50, 100))
 	if event.is_action_pressed("EraseEnemies"):
 		print("Erased")
 		for enemy in enemies:

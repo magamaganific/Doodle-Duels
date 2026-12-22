@@ -122,8 +122,8 @@ func _on_drawing_space_2d_drawing_is_done() -> void:
 	tween.tween_property(node_quad, "scale", Vector3.ONE / 100 , 0.5)
 	tween.tween_property(node_quad, "rotation", Vector3(0,0,1) , 0.5)
 	await tween.finished
-	var atk : int = node_viewport.get_texture().get_image().get_size().x * node_viewport.get_texture().get_image().get_size().x 
-	var hp : int = used.size.x * used.size.y
+	var atk = node_viewport.get_texture().get_image().get_size().x + node_viewport.get_texture().get_image().get_size().x
+	var hp = used.size.x + used.size.y
 	drawing_is_done.emit(drawing, atk, hp)
 	queue_free()
 

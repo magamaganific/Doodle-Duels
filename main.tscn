@@ -1,4 +1,4 @@
-[gd_scene load_steps=10 format=3 uid="uid://oiq5kn4t1mxm"]
+[gd_scene load_steps=12 format=3 uid="uid://oiq5kn4t1mxm"]
 
 [ext_resource type="Script" uid="uid://bomfsupuoa3gc" path="res://scripts/main.gd" id="1_1bvp3"]
 [ext_resource type="ArrayMesh" uid="uid://bda7jqer3grs5" path="res://art/room_and_canvas/room_and_canvas.obj" id="2_1bvp3"]
@@ -25,6 +25,13 @@ fog_aerial_perspective = 1.0
 fog_sky_affect = 0.0
 fog_depth_curve = 5.656856
 
+[sub_resource type="BoxShape3D" id="BoxShape3D_lquwl"]
+size = Vector3(196.33655, 119.51953, 9)
+
+[sub_resource type="NavigationMesh" id="NavigationMesh_1bvp3"]
+vertices = PackedVector3Array(-74.5, 0.43398666, -29.51491, -74.5, 0.43398666, 29.48509, 74.5, 0.43398666, 29.48509, 74.5, 0.43398666, -29.51491)
+polygons = [PackedInt32Array(3, 2, 0), PackedInt32Array(0, 2, 1)]
+
 [sub_resource type="BoxShape3D" id="BoxShape3D_1bvp3"]
 size = Vector3(150, 10, 60)
 
@@ -44,9 +51,18 @@ environment = SubResource("Environment_h2yge")
 
 [node name="3DEnvironment" type="Node3D" parent="."]
 
-[node name="RoomModel" type="MeshInstance3D" parent="3DEnvironment"]
+[node name="Room" type="StaticBody3D" parent="3DEnvironment"]
+collision_mask = 0
+input_ray_pickable = false
+
+[node name="RoomModel" type="MeshInstance3D" parent="3DEnvironment/Room"]
 transform = Transform3D(1, 0, 0, 0, -4.371139e-08, 1, 0, -1, -4.371139e-08, 0, -53.492203, -3)
 mesh = ExtResource("2_1bvp3")
+skeleton = NodePath("../..")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="3DEnvironment/Room"]
+transform = Transform3D(1, 0, 0, 0, 0.9809552, 0.19423436, 0, -0.19423436, 0.9809552, -0.79608154, 50.85945, -45.058422)
+shape = SubResource("BoxShape3D_lquwl")
 
 [node name="CanvasLight" type="SpotLight3D" parent="3DEnvironment"]
 transform = Transform3D(1, 0, 0, 0, 0.35494378, 0.93488765, 0, -0.93488765, 0.35494378, 0, 260.6698, 52.564987)
@@ -68,12 +84,15 @@ spot_attenuation = 0.1
 transform = Transform3D(1, 0, 0, 0, 0.96789813, 0.25134298, 0, -0.25134298, 0.96789813, 0, 97.660355, 188.41739)
 fov = 35.7
 
-[node name="Table" type="StaticBody3D" parent="3DEnvironment"]
+[node name="NavigationRegion3D" type="NavigationRegion3D" parent="3DEnvironment"]
+navigation_mesh = SubResource("NavigationMesh_1bvp3")
+
+[node name="Table" type="StaticBody3D" parent="3DEnvironment/NavigationRegion3D"]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -5.0660133, 0)
 collision_layer = 4
 collision_mask = 0
 
-[node name="TableCollision" type="CollisionShape3D" parent="3DEnvironment/Table"]
+[node name="TableCollision" type="CollisionShape3D" parent="3DEnvironment/NavigationRegion3D/Table"]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, -0.014909744)
 shape = SubResource("BoxShape3D_1bvp3")
 
@@ -93,13 +112,12 @@ transform = Transform3D(-4.371139e-08, -0.96038485, -0.2786692, 0, 0.2786692, -0
 spawn_path = NodePath("../SpawnPath")
 
 [node name="PlayArea" type="Area3D" parent="."]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 53.02, 0)
 input_ray_pickable = false
+monitorable = false
 
 [node name="PlayAreaCollision" type="CollisionPolygon3D" parent="PlayArea"]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -53.492, 0)
 depth = 60.0
-polygon = PackedVector2Array(68.98497, -0.53596115, 95.62596, 42.499508, 84.20839, 114.81081, -85.0059, 114.66443, -96.277084, 41.182095, -69.34333, -0.53596115, -0.5669975, -0.70791245)
+polygon = PackedVector2Array(74.59021, 0.005115509, 86.526855, 47.94616, 84.20839, 114.81081, -85.0059, 114.66443, -85.09577, 49.286964, -75, 0)
 
 [connection signal="size_is_set" from="DoodeSpawnSpace" to="." method="_on_doode_spawn_space_size_is_set"]
 [connection signal="body_exited" from="PlayArea" to="." method="_on_play_area_body_exited"]
